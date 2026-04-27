@@ -24,180 +24,275 @@
             -webkit-text-fill-color: transparent;
         }
 
-        .premium-shadow {
-            box-shadow: 0 25px 50px -12px rgba(255, 117, 140, 0.25);
-        }
-
         .cta-pulse {
             animation: cta-pulse 2s infinite;
         }
 
         @keyframes cta-pulse {
             0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5); }
-            70% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(34, 197, 94, 0); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(34, 197, 94, 0); }
             100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
         }
 
-        /* Meta流入向け：ファーストビューを画面いっぱいに */
-        .hero-viewport {
-            min-height: 100dvh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+        .bg-silk { background: linear-gradient(180deg, #ffffff 0%, #fff6f7 100%); }
+        
+        /* 追従CTA */
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 12px 20px;
+            box-shadow: 0 -10px 20px rgba(0,0,0,0.05);
+            z-index: 100;
+            display: none; /* JSでスクロール後に表示 */
         }
 
-        .bg-silk { background: linear-gradient(180deg, #ffffff 0%, #fffafa 100%); }
-        
         .floating { animation: floating 3s ease-in-out infinite; }
         @keyframes floating {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .check-item::before {
+            content: '✔';
+            color: #ff758c;
+            font-weight: bold;
+            margin-right: 8px;
         }
     </style>
 </head>
 <body class="bg-white">
 
-    <!-- Premium Nav (Meta運用時はシンプルに) -->
-    <nav class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-xl border-b border-pink-50 z-50">
+    <!-- Header -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-md border-b border-pink-50 z-50">
         <div class="max-w-screen-md mx-auto px-6 h-16 flex justify-between items-center">
-            <div class="text-xl font-black tracking-tighter text-gray-900">
+            <div class="text-xl font-black tracking-tighter">
                 <span class="text-pink-500 italic font-serif-italic">N</span>EXT CLINIC
             </div>
-            <div class="text-[10px] font-bold text-pink-500 animate-pulse">初回モニター50%OFF受付中</div>
+            <div class="bg-pink-50 px-3 py-1 rounded-full text-[10px] font-bold text-pink-500">
+                モニター限定価格あり
+            </div>
         </div>
     </nav>
 
-    <!-- 1. Hero: Meta Ad Optimized First View -->
-    <header class="hero-viewport bg-silk text-center relative overflow-hidden pt-16">
-        <div class="absolute top-20 -left-20 w-64 h-64 bg-pink-100 rounded-full blur-3xl opacity-40"></div>
-        <div class="absolute bottom-20 -right-20 w-80 h-80 bg-rose-50 rounded-full blur-3xl opacity-40"></div>
-
-        <div class="max-w-screen-md mx-auto px-6 relative py-10">
-            <p class="inline-block px-5 py-1.5 bg-white text-pink-500 rounded-full text-xs font-black shadow-sm mb-8 tracking-widest border border-pink-50">
-                頑張っても痩せなかったあなたへ
-            </p>
-            <h1 class="text-[2.6rem] md:text-7xl font-black leading-[1.2] mb-10 text-gray-900 tracking-tighter">
-                そのダイエット、<br>
-                <span class="gradient-text">意志の弱さ</span>の<br>
-                せいではありません。
+    <!-- 1. First View: High Contrast -->
+    <header class="pt-24 pb-16 bg-silk text-center relative overflow-hidden min-h-screen flex flex-col justify-center">
+        <div class="max-w-screen-md mx-auto px-6 relative">
+            <div class="inline-block px-4 py-1 bg-white text-pink-500 rounded-full text-[10px] font-bold shadow-sm mb-6 tracking-widest border border-pink-50">
+                DIET REVOLUTION
+            </div>
+            <h1 class="text-4xl md:text-6xl font-black leading-tight mb-8 text-gray-900 tracking-tighter">
+                意志の弱さではなく、<br>
+                脂肪の<span class="gradient-text">「落ちにくさ」</span>が<br>
+                原因でした。
             </h1>
             
-            <!-- 大画面・高インパクトカード -->
-            <div class="relative group max-w-sm mx-auto mb-10">
-                <div class="absolute -inset-1 bg-gradient-to-r from-pink-400 to-rose-400 rounded-[2.5rem] blur opacity-30"></div>
-                <div class="relative bg-white rounded-[2.5rem] p-8 premium-shadow border border-pink-50">
-                    <p class="text-pink-500 font-black tracking-[0.2em] mb-3 text-[10px] uppercase">Next-Gen Fat Dissolve</p>
-                    <h2 class="text-xl md:text-2xl font-black text-gray-900 mb-4 italic">次世代脂肪溶解「スルリム」</h2>
-                    <div class="flex items-center justify-center gap-2">
-                        <span class="text-8xl font-black italic text-gray-900 leading-none">5</span>
-                        <div class="text-left">
-                            <p class="text-xl font-bold text-gray-900 leading-none mb-1">倍の効果※</p>
-                            <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Effectiveness</p>
-                        </div>
+            <!-- メインビジュアルカード -->
+            <div class="relative bg-white rounded-[2rem] p-8 shadow-2xl border border-pink-50 mb-10 max-w-sm mx-auto">
+                <div class="absolute -top-4 -right-4 bg-gray-900 text-white text-[10px] font-bold px-4 py-2 rounded-full rotate-12 shadow-lg z-10">
+                    次世代型メソッド
+                </div>
+                <p class="text-gray-400 font-bold tracking-[0.2em] mb-2 text-[10px] uppercase">Sulrim Fat Dissolve</p>
+                <h2 class="text-xl font-black text-gray-900 mb-4">次世代脂肪溶解「スルリム」</h2>
+                <div class="flex items-center justify-center gap-2 mb-4">
+                    <span class="text-8xl font-black italic text-gray-900 leading-none">5</span>
+                    <div class="text-left leading-none">
+                        <p class="text-2xl font-bold text-gray-900 mb-1">倍の効果※</p>
+                        <p class="text-[10px] text-gray-400">Effectiveness</p>
                     </div>
+                </div>
+                <div class="bg-pink-50 rounded-xl py-3 px-4">
+                    <p class="text-xs text-pink-500 font-bold tracking-tighter">リバウンドを繰り返してきたあなたへ</p>
                 </div>
             </div>
 
-            <!-- スクロールを促す指標 -->
-            <div class="text-gray-400 animate-bounce mt-4">
-                <i class="fas fa-chevron-down text-2xl"></i>
+            <!-- セルフチェック（参加型要素） -->
+            <div class="bg-gray-900 text-white rounded-2xl p-6 mb-10 max-w-sm mx-auto text-left shadow-xl">
+                <p class="text-[10px] font-bold text-pink-400 mb-2 tracking-widest">3-SECOND CHECK</p>
+                <p class="text-sm font-bold mb-4">あなたは当てはまりますか？</p>
+                <ul class="text-xs space-y-2 opacity-80">
+                    <li class="check-item">食事を抜いても体重が動かない</li>
+                    <li class="check-item">痩せても同じ場所から肉がつく</li>
+                    <li class="check-item">運動しても理想のラインにならない</li>
+                </ul>
+                <div class="mt-4 border-t border-white/20 pt-4">
+                    <p class="text-[10px] text-pink-300 font-bold italic">もし1つでも当てはまるなら、スルリムが最適です。</p>
+                </div>
+            </div>
+
+            <div class="text-gray-400 animate-bounce">
+                <i class="fas fa-chevron-down"></i>
             </div>
         </div>
     </header>
 
-    <!-- 2. Defense Section: Strong Empathy -->
-    <section class="py-24 px-6 bg-white border-t border-pink-50">
-        <div class="max-w-screen-md mx-auto text-center md:text-left">
-            <h2 class="text-3xl md:text-5xl font-black mb-16 leading-tight">
-                あなたは、<br class="md:hidden">
-                十分に頑張っています。
-            </h2>
-            
-            <div class="space-y-10 text-xl md:text-2xl leading-relaxed text-gray-600">
-                <div class="bg-pink-50 p-8 rounded-[2rem] border-l-[12px] border-pink-400 shadow-inner">
-                    <p class="mb-4">「サラダだけで過ごしたのに、全然減らない」</p>
-                    <p>「必死に走っても、翌日には戻っている」</p>
-                </div>
-                
-                <p class="font-black text-gray-900 text-2xl md:text-3xl leading-snug">
-                    それは意志が弱いからではなく、<br>
-                    身体の<span class="text-pink-500 italic">「生存本能」</span>が<br class="md:hidden">強すぎるからです。
-                </p>
-                
-                <p class="text-lg md:text-xl">
-                    食事制限は脳に「飢餓の危機」を知らせ、逆に脂肪を蓄えようとさせます。これは生物として正しい反応。
-                    <span class="font-bold text-gray-900 decoration-pink-300 decoration-8 underline underline-offset-[12px]">根性で解決できる問題ではありません。</span>
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- 3. Sulrim Science -->
-    <section class="py-24 px-6 bg-gray-50 rounded-[4rem] mx-2">
+    <!-- 2. Logic: The Truth of Rebound -->
+    <section class="py-24 px-6 bg-white">
         <div class="max-w-screen-md mx-auto">
-            <h2 class="text-3xl md:text-5xl font-black text-center mb-20 leading-tight">
-                「スルリム」が<br>
-                選ばれる理由
-            </h2>
-
-            <div class="space-y-12">
-                <div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-pink-50 flex flex-col md:flex-row gap-8 items-center">
-                    <div class="flex-1">
-                        <span class="text-pink-500 font-serif-italic text-2xl">01.</span>
-                        <h3 class="text-2xl font-black mb-4 mt-1">脂肪細胞を「消す」</h3>
-                        <p class="text-gray-500 text-lg leading-relaxed">
-                            スルリムは、脂肪細胞そのものを分解。存在自体が消えるため、<span class="text-gray-900 font-bold">リバウンドは物理的に不可能</span>になります。
-                        </p>
-                    </div>
-                    <div class="w-24 h-24 bg-pink-100 rounded-full flex items-center justify-center floating">
-                        <i class="fas fa-magic text-pink-500 text-3xl"></i>
-                    </div>
-                </div>
-
-                <div class="bg-white p-8 rounded-[2.5rem] shadow-sm border border-pink-50 flex flex-col md:flex-row gap-8 items-center">
-                    <div class="flex-1">
-                        <span class="text-pink-500 font-serif-italic text-2xl">02.</span>
-                        <h3 class="text-2xl font-black mb-4 mt-1">圧倒的スピード</h3>
-                        <p class="text-gray-500 text-lg leading-relaxed">
-                            従来の5倍※の効率。心が折れる前に変化を実感できるから、挫折することすら忘れます。
-                        </p>
-                    </div>
-                    <div class="w-24 h-24 bg-gray-900 text-white rounded-full flex items-center justify-center floating" style="animation-delay: 0.5s">
-                        <span class="text-2xl font-black italic">×5</span>
+            <div class="inline-block bg-pink-100 text-pink-600 text-[10px] font-bold px-3 py-1 rounded mb-4">WHY IT WORKS</div>
+            <h2 class="text-3xl font-black mb-10 leading-tight">なぜ「根性」では<br>痩せないのか？</h2>
+            
+            <div class="space-y-8 text-lg leading-relaxed text-gray-600">
+                <p>
+                    ダイエットに失敗してきたのは、あなたの意志が弱いからではありません。<br>
+                    脳が<span class="text-gray-900 font-bold border-b-4 border-pink-200 italic">「飢餓状態」と勘違いし、脂肪を全力で守ろうとしている</span>からです。
+                </p>
+                <div class="bg-gray-50 rounded-3xl p-8 border border-gray-100">
+                    <h3 class="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <i class="fas fa-info-circle text-pink-500"></i>
+                        スルリムが解決する2つの真実
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white p-5 rounded-xl shadow-sm">
+                            <p class="text-xs font-bold text-pink-500 mb-2">① 数を減らす</p>
+                            <p class="text-[10px] leading-relaxed">脂肪細胞を小さくするのではなく、分解して排出。数が減るからリバウンドしません。</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl shadow-sm">
+                            <p class="text-xs font-bold text-pink-500 mb-2">② 部分痩せ</p>
+                            <p class="text-[10px] leading-relaxed">自己流では不可能な「気になる箇所だけ」を医療の力でピンポイントに狙います。</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 4. Final CTA: Meta High Conversion -->
-    <section class="py-32 px-6 bg-white text-center relative" id="contact">
+    <!-- 3. Comparison: Why Sulrim? (CVR向上ポイント) -->
+    <section class="py-24 px-6 bg-gray-50">
+        <div class="max-w-screen-md mx-auto">
+            <h2 class="text-2xl font-black text-center mb-12">比較すればわかる、<br>圧倒的な選ばれる理由</h2>
+            
+            <div class="overflow-hidden rounded-3xl border border-gray-100 shadow-xl bg-white">
+                <table class="w-full text-center text-sm border-collapse">
+                    <thead>
+                        <tr class="bg-gray-900 text-white">
+                            <th class="py-4 w-1/3"></th>
+                            <th class="py-4 bg-pink-500 text-white">スルリム</th>
+                            <th class="py-4 text-gray-400 font-normal">他社 / 運動</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-600">
+                        <tr class="border-b border-gray-50">
+                            <td class="py-5 font-bold text-xs bg-gray-50/50">リバウンド</td>
+                            <td class="py-5 font-black text-pink-500">ほぼなし</td>
+                            <td class="py-5 text-gray-400">あり得る</td>
+                        </tr>
+                        <tr class="border-b border-gray-50">
+                            <td class="py-5 font-bold text-xs bg-gray-50/50">効果実感</td>
+                            <td class="py-5 font-black text-pink-500 italic">5倍速</td>
+                            <td class="py-5 text-gray-400">緩やか</td>
+                        </tr>
+                        <tr class="border-b border-gray-50">
+                            <td class="py-5 font-bold text-xs bg-gray-50/50">部分痩せ</td>
+                            <td class="py-5 font-black text-pink-500">得意</td>
+                            <td class="py-5 text-gray-400">不可能</td>
+                        </tr>
+                        <tr>
+                            <td class="py-5 font-bold text-xs bg-gray-50/50">ダウンタイム</td>
+                            <td class="py-5 font-black text-pink-500">ほぼなし</td>
+                            <td class="py-5 text-gray-400">様々</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Reassurance: Safety & Experience -->
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-screen-md mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-6 bg-pink-50 rounded-2xl">
+                    <i class="fas fa-syringe text-pink-400 text-3xl mb-4"></i>
+                    <p class="font-bold text-sm mb-2">痛みを最小限に</p>
+                    <p class="text-[10px] text-gray-400">極細針と独自配合で、チクッとする程度の刺激。</p>
+                </div>
+                <div class="text-center p-6 bg-pink-50 rounded-2xl">
+                    <i class="fas fa-user-md text-pink-400 text-3xl mb-4"></i>
+                    <p class="font-bold text-sm mb-2">徹底した安全性</p>
+                    <p class="text-[10px] text-gray-400">認可済みの安全な成分のみをブレンドした薬剤を使用。</p>
+                </div>
+                <div class="text-center p-6 bg-pink-50 rounded-2xl">
+                    <i class="fas fa-comments text-pink-400 text-3xl mb-4"></i>
+                    <p class="font-bold text-sm mb-2">LINEでいつでも</p>
+                    <p class="text-[10px] text-gray-400">施術後の経過不安も、LINEで即座に解消できます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. User Voice (Social Proof) -->
+    <section class="py-24 px-6 bg-gray-50">
+        <div class="max-w-screen-md mx-auto">
+            <h2 class="text-2xl font-black text-center mb-12 section-title">一足先に、「自分」を<br>取り戻した方々</h2>
+            <div class="space-y-6">
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-pink-50">
+                    <div class="flex items-center gap-1 text-yellow-400 text-xs mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="font-bold mb-4">「もっと早く、頼ればよかった。」</p>
+                    <p class="text-xs text-gray-500 leading-relaxed italic mb-4">
+                        「頑張っても痩せない自分をずっと責めてきました。でも、スルリムに出会って初めて、リバウンドの恐怖から解放されました。3ヶ月経ってもラインをキープできていて、服を選ぶのが楽しいです！」
+                    </p>
+                    <p class="text-[10px] text-pink-400 font-bold uppercase tracking-widest">34歳 / 会社員 / お腹・腰周り</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Final CTA -->
+    <section class="py-32 px-6 bg-white text-center pb-48" id="contact">
         <div class="max-w-screen-md mx-auto relative z-10">
-            <h2 class="text-4xl md:text-6xl font-black mb-10 italic leading-tight tracking-tighter">
-                おしゃれをして、<br>
-                堂々と出かけよう。
+            <h2 class="text-4xl font-black mb-8 italic leading-tight tracking-tighter">
+                次はあなたが、<br>
+                自信を手にする番です。
             </h2>
-            <p class="text-xl text-gray-500 mb-16 italic leading-relaxed px-4">
+            <p class="text-lg text-gray-500 mb-12 italic leading-relaxed px-4">
                 あなたは何も悪くありません。<br>
-                これまでの努力を、今度こそ<br class="md:hidden">「確信」に変えませんか？
+                これまでの努力を、今度こそ<br class="md:hidden">「理想」に変えませんか？
             </p>
             
             <div class="space-y-8">
-                <button class="cta-pulse w-full md:w-auto bg-green-500 hover:bg-green-600 text-white font-black text-2xl py-8 px-12 rounded-full shadow-2xl flex items-center justify-center mx-auto transition-all">
-                    <i class="fab fa-line text-5xl mr-4"></i>
-                    LINEで無料相談
+                <button class="cta-pulse w-full md:w-auto bg-green-500 hover:bg-green-600 text-white font-black text-xl py-7 px-12 rounded-full shadow-2xl flex items-center justify-center mx-auto transition-all">
+                    <i class="fab fa-line text-4xl mr-4"></i>
+                    LINEで無料相談を予約
                 </button>
-                <div class="bg-pink-50 inline-block px-8 py-4 rounded-2xl border border-pink-100">
-                    <p class="text-pink-500 font-black text-sm mb-1 tracking-widest">LIMITED OFFER</p>
-                    <p class="text-gray-900 font-black text-lg underline decoration-pink-300 decoration-4">初回モニター 50%OFF 受付中</p>
+                <div class="bg-gray-900 text-white inline-block px-10 py-5 rounded-2xl shadow-xl">
+                    <p class="text-pink-400 font-black text-xs mb-1 tracking-widest uppercase">Special Campaign</p>
+                    <p class="font-black text-lg">初回限定 50%OFF モニター枠</p>
+                    <p class="text-[10px] text-gray-400 mt-2 italic">※規定人数に達し次第終了いたします</p>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- 追従（Sticky）CTA -->
+    <div id="stickyCta" class="sticky-cta">
+        <div class="max-w-screen-md mx-auto">
+            <button class="w-full bg-green-500 text-white font-black py-4 rounded-full shadow-lg flex items-center justify-center gap-3">
+                <i class="fab fa-line text-2xl"></i>
+                LINEで無料相談
+            </button>
+        </div>
+    </div>
 
     <footer class="py-16 bg-gray-50 text-center text-[10px] text-gray-300 tracking-[0.4em] uppercase">
         &copy; 2024 NEXT CLINIC. ALL RIGHTS RESERVED.
     </footer>
+
+    <script>
+        // スクロール検知してSticky CTAを表示
+        const stickyCta = document.getElementById('stickyCta');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 800) {
+                stickyCta.style.display = 'block';
+            } else {
+                stickyCta.style.display = 'none';
+            }
+        });
+    </script>
 
 </body>
 </html>
