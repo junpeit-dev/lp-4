@@ -3,242 +3,310 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>あなたの努力不足ではありません | スルリム次世代脂肪溶解</title>
+    <title>あなたの努力不足ではありません | 次世代脂肪溶解スルリム</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
-        body { font-family: 'Noto Sans JP', sans-serif; scroll-behavior: smooth; }
-        .gradient-bg {
-            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Playfair+Display:ital,wght@1,900&display=swap');
+        
+        body { 
+            font-family: 'Noto Sans JP', sans-serif; 
+            scroll-behavior: smooth; 
+            color: #2d3436;
         }
-        .cta-button {
-            animation: pulse 2s infinite;
+
+        .font-serif-italic { font-family: 'Playfair Display', serif; font-style: italic; }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #ff758c 0%, #ff7eb3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        @keyframes pulse {
-            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
-            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+
+        .premium-shadow {
+            box-shadow: 0 20px 40px -15px rgba(255, 117, 140, 0.2);
+        }
+
+        .cta-pulse {
+            animation: cta-pulse 2s infinite;
+        }
+
+        @keyframes cta-pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+            70% { transform: scale(1.03); box-shadow: 0 0 0 15px rgba(34, 197, 94, 0); }
             100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
         }
-        .bg-pink-soft { background-color: #fff5f6; }
-        .section-title {
-            position: relative;
-            display: inline-block;
-            padding-bottom: 12px;
+
+        .bg-silk { background: linear-gradient(180deg, #ffffff 0%, #fffafa 100%); }
+        
+        .floating { animation: floating 3s ease-in-out infinite; }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
         }
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 4px;
-            background: #ec4899;
-            border-radius: 2px;
+
+        /* 箇条書きのドットをオシャレに */
+        .check-list li::before {
+            content: '✓';
+            color: #ff758c;
+            font-weight: bold;
+            margin-right: 12px;
         }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800 leading-relaxed text-lg">
+<body class="bg-white">
 
-    <!-- Header / Nav -->
-    <nav class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-md shadow-sm z-50">
-        <div class="max-w-screen-md mx-auto px-4 h-20 flex justify-between items-center">
-            <div class="font-black text-pink-500 text-2xl">NEXT CLINIC</div>
-            <a href="#contact" class="bg-pink-500 text-white text-sm font-bold py-2.5 px-6 rounded-full transition-opacity hover:opacity-90 shadow-md">相談予約</a>
+    <!-- Premium Nav -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-xl border-b border-pink-50 z-50">
+        <div class="max-w-screen-md mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="text-2xl font-black tracking-tighter text-gray-900">
+                <span class="text-pink-500 italic font-serif-italic">N</span>EXT CLINIC
+            </div>
+            <a href="#contact" class="bg-gray-900 text-white text-xs font-bold py-3 px-6 rounded-full tracking-widest hover:bg-pink-600 transition-all">
+                CONSULTATION
+            </a>
         </div>
     </nav>
 
-    <!-- 1. Hero Section -->
-    <header class="pt-32 pb-20 bg-white overflow-hidden text-center">
-        <div class="max-w-screen-md mx-auto px-6">
-            <div class="inline-block px-5 py-1.5 bg-pink-100 text-pink-600 rounded-full text-sm font-bold mb-8">
-                何度もダイエットに挑んできたあなたへ
-            </div>
-            <h1 class="text-4xl md:text-6xl font-black leading-tight mb-10">
+    <!-- 1. Hero: The "Affirmation" -->
+    <header class="pt-40 pb-24 bg-silk text-center relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute top-20 -left-20 w-64 h-64 bg-pink-100 rounded-full blur-3xl opacity-50"></div>
+        <div class="absolute bottom-0 -right-20 w-80 h-80 bg-rose-50 rounded-full blur-3xl opacity-50"></div>
+
+        <div class="max-w-screen-md mx-auto px-6 relative">
+            <p class="inline-block px-6 py-2 bg-white text-pink-500 rounded-full text-sm font-black shadow-sm mb-10 tracking-widest border border-pink-50">
+                FOR REPEAT DIETERS
+            </p>
+            <h1 class="text-4xl md:text-7xl font-black leading-[1.1] mb-12 text-gray-900">
                 そのダイエット、<br>
-                <span class="text-pink-500">意志の弱さ</span>のせいでは<br>
-                ありません！！
+                <span class="gradient-text">意志の弱さ</span>のせいでは<br>
+                ありません。
             </h1>
-            <p class="text-gray-600 text-lg mb-12 leading-relaxed">
-                「明日から頑張る」と決めたのに、続かない。<br>
-                そんな自分を責めていませんか？<br>
-                原因はあなたの心ではなく、身体の仕組みにあるのです。
+            <p class="text-lg md:text-xl text-gray-500 leading-loose mb-16 max-w-xl mx-auto">
+                「明日から頑張る」と決めたのに、続かない自分を責めていませんか？<br>
+                原因は心ではなく、あなたの身体が持つ本能にあるのです。
             </p>
             
-            <div class="relative rounded-[2rem] overflow-hidden shadow-2xl mb-4 group">
-                <div class="gradient-bg h-72 flex flex-col items-center justify-center text-white p-8 transition-transform group-hover:scale-105 duration-700">
-                    <p class="text-xl font-bold mb-3 italic tracking-wider">次世代脂肪溶解「スルリム」</p>
-                    <div class="flex items-baseline gap-2">
-                        <span class="text-9xl font-black italic">5</span>
-                        <span class="text-3xl font-bold">倍の効果を追求※</span>
+            <div class="relative group max-w-lg mx-auto">
+                <div class="absolute -inset-1 bg-gradient-to-r from-pink-400 to-rose-400 rounded-[2.5rem] blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+                <div class="relative bg-white rounded-[2.5rem] p-10 premium-shadow">
+                    <p class="text-pink-500 font-black tracking-[0.2em] mb-4 text-sm uppercase">Next-Gen Fat Dissolve</p>
+                    <h2 class="text-2xl md:text-3xl font-black text-gray-900 mb-6 italic">次世代脂肪溶解「スルリム」</h2>
+                    <div class="flex items-center justify-center gap-4">
+                        <span class="text-9xl font-black italic text-gray-900 leading-none">5</span>
+                        <div class="text-left">
+                            <p class="text-2xl font-bold text-gray-900">倍の効果※</p>
+                            <p class="text-sm text-gray-400">Effectiveness</p>
+                        </div>
                     </div>
                 </div>
             </div>
-            <p class="text-xs text-gray-400 text-right">※自社配合薬剤による特定成分の比較</p>
+            <p class="text-[10px] text-gray-400 mt-6 italic">※自社配合薬剤による特定成分の比較結果に基づきます</p>
         </div>
     </header>
 
-    <!-- 2. Defense Section (Empathy & Justification) -->
-    <section class="bg-pink-soft py-24 px-6">
+    <!-- 2. Problem: The "Defense Mechanism" Logic -->
+    <section class="py-32 px-6 bg-white">
         <div class="max-w-screen-md mx-auto">
-            <h2 class="text-3xl font-black text-center mb-16 italic">あなたは、十分に頑張っています</h2>
-            
-            <div class="space-y-8 text-lg leading-loose text-gray-700 text-center md:text-left">
-                <p>
-                    「サラダだけで過ごしたのに、全然減らない」<br>
-                    「疲れているのに無理して走ったのに、翌日には戻っている」
-                </p>
-                <p class="font-bold text-pink-600 text-2xl leading-snug">
-                    それは、あなたの「意志」が弱いからではなく、身体の「防衛本能」が強すぎるからです。
-                </p>
-                <p>
-                    人間には、飢餓から身を守るためにエネルギーを蓄えようとする本能があります。食事を制限すればするほど、身体は「危機」を感じて脂肪を離そうとしません。<br>
-                    <span class="underline decoration-pink-300 decoration-4 underline-offset-8 font-bold">根性でどうにかなるレベルを、身体の仕組みが超えてしまっているのです。</span>
-                </p>
+            <div class="text-center mb-20">
+                <span class="font-serif-italic text-5xl text-pink-100 absolute -translate-x-1/2 -translate-y-8">Empathy</span>
+                <h2 class="text-3xl md:text-4xl font-black relative z-10">あなたは、十分に頑張っています。</h2>
             </div>
-
-            <div class="mt-16 bg-white p-10 rounded-[2.5rem] shadow-sm border border-pink-100">
-                <h3 class="text-xl font-black text-center mb-8">こんな自分を責めていませんか？</h3>
-                <ul class="space-y-6">
-                    <li class="flex items-start gap-4">
-                        <i class="fas fa-times-circle text-pink-200 mt-1.5 text-xl"></i>
-                        <p class="text-base font-medium">リバウンドするたびに「なんて自分はダメなんだ」と思う</p>
-                    </li>
-                    <li class="flex items-start gap-4">
-                        <i class="fas fa-times-circle text-pink-200 mt-1.5 text-xl"></i>
-                        <p class="text-base font-medium">周りの細い人と比べて、勝手に劣等感を感じてしまう</p>
-                    </li>
-                    <li class="flex items-start gap-4">
-                        <i class="fas fa-times-circle text-pink-200 mt-1.5 text-xl"></i>
-                        <p class="text-base font-medium">「明日から」を繰り返す自分を、心のどこかで嫌いになっている</p>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- 3. Logic Section (Why Sulrim works) -->
-    <section class="py-24 px-6 bg-white overflow-hidden">
-        <div class="max-w-screen-md mx-auto">
-            <h2 class="text-3xl font-black text-center mb-16 section-title">「スルリム」が選ばれる理由</h2>
             
-            <div class="mb-20">
-                <h3 class="text-2xl font-black text-pink-500 mb-8 flex items-center gap-3">
-                    <span class="w-10 h-10 bg-pink-500 text-white rounded-full flex items-center justify-center text-lg">1</span>
-                    脂肪細胞を「減らす」
-                </h3>
-                <div class="flex flex-col gap-8 bg-gray-50 p-8 rounded-3xl">
-                    <p class="text-base leading-relaxed">
-                        通常のダイエットは、脂肪細胞を一時的に「小さく」するだけ。元の生活に戻れば細胞は再び膨らみます。<br>
-                        スルリムは、<span class="font-black text-gray-900 border-b-2 border-pink-300">脂肪細胞そのものを分解し、尿とともに体外へ排出。</span>
-                        数が減った場所は、もう太ることができません。
-                    </p>
-                    <div class="w-full h-48 border-2 border-dashed border-pink-200 rounded-2xl flex items-center justify-center italic text-sm text-pink-300 bg-white">
-                        [脂肪細胞が溶けてなくなる分かりやすい図解]
+            <div class="space-y-12 text-lg md:text-xl leading-relaxed text-gray-600">
+                <div class="bg-pink-50 p-8 rounded-3xl border-l-8 border-pink-400">
+                    <p>「サラダだけで過ごしたのに、全然減らない」</p>
+                    <p>「疲れているのに無理して走ったのに、翌日には戻っている」</p>
+                </div>
+                
+                <p class="font-bold text-gray-900 text-2xl leading-relaxed">
+                    それは意志が弱いからではなく、身体の<span class="text-pink-500 italic">「生存本能」</span>が強すぎるからです。
+                </p>
+                
+                <p>
+                    食事を制限すればするほど、脳は「飢餓の危機」を感じ、脂肪を蓄えようと全力を尽くします。これは生き物として正しい反応であり、<span class="font-bold text-gray-900 decoration-pink-300 decoration-4 underline underline-offset-8">根性でどうにかなるレベルを超えています。</span>
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-10">
+                    <div class="p-8 rounded-3xl border border-gray-100 hover:bg-pink-50 transition-colors">
+                        <i class="fas fa-heart-broken text-pink-300 text-3xl mb-6"></i>
+                        <h3 class="font-black text-xl mb-4 text-gray-900">自分を嫌いにならないで</h3>
+                        <p class="text-sm">リバウンドするたびに「なんてダメなんだ」と思う必要はありません。あなたは本能と戦っている勇者なのです。</p>
+                    </div>
+                    <div class="p-8 rounded-3xl border border-gray-100 hover:bg-pink-50 transition-colors">
+                        <i class="fas fa-lock text-pink-300 text-3xl mb-6"></i>
+                        <h3 class="font-black text-xl mb-4 text-gray-900">努力の「方向」を変える</h3>
+                        <p class="text-sm">本能と戦うのではなく、医療の力で本能を「回避」する。それが、これからの賢いダイエットの正解です。</p>
                     </div>
                 </div>
             </div>
-
-            <div class="mb-20">
-                <h3 class="text-2xl font-black text-pink-500 mb-8 flex items-center gap-3">
-                    <span class="w-10 h-10 bg-pink-500 text-white rounded-full flex items-center justify-center text-lg">2</span>
-                    圧倒的な効率。
-                </h3>
-                <p class="text-base leading-relaxed mb-6">
-                    ダイエットが続かない最大の理由は「結果がすぐに出ないから」ではないでしょうか？<br>
-                    スルリムは最新の薬剤配合により、従来の脂肪溶解注射よりも圧倒的な分解効率を追求。早い段階で見た目の変化を実感できるため、モチベーションを維持したまま理想のラインへ辿り着けます。
-                </p>
-            </div>
-
-            <div>
-                <h3 class="text-2xl font-black text-pink-500 mb-8 flex items-center gap-3">
-                    <span class="w-10 h-10 bg-pink-500 text-white rounded-full flex items-center justify-center text-lg">3</span>
-                    医療だけの「部分痩せ」
-                </h3>
-                <p class="text-base leading-relaxed">
-                    「胸を落とさずに、お腹だけ凹ませたい」「顔だけスッキリさせたい」<br>
-                    これは自己流のダイエットでは生物学的に不可能です。
-                    スルリムなら、<span class="font-black text-gray-900">あなたが落としたい箇所の脂肪だけをピンポイントで狙い撃ち</span>できます。
-                </p>
-            </div>
         </div>
     </section>
 
-    <!-- 4. Message Section (Back up the user) -->
-    <section class="py-24 px-6 bg-pink-500 text-white text-center">
+    <!-- 3. Sulrim Science: Visual & Logical -->
+    <section class="py-32 px-6 bg-gray-50 rounded-[4rem]">
         <div class="max-w-screen-md mx-auto">
-            <h2 class="text-3xl md:text-4xl font-black mb-10 leading-snug">
-                もう、自分を責める<br>
-                ダイエットは<br>
-                終わりにしましょう。
+            <h2 class="text-3xl md:text-5xl font-black text-center mb-24 leading-tight">
+                なぜ「スルリム」なら<br>
+                <span class="gradient-text">リバウンドから卒業</span>できるのか？
             </h2>
-            <p class="text-lg opacity-90 leading-loose">
-                私たちは、「楽をして痩せたい」という気持ちを否定しません。<br>
-                むしろ、それはとても効率的で、賢い選択です。<br>
-                医療という「正解」を使って、最短距離で自信を取り戻しませんか？
+
+            <!-- Point 1 -->
+            <div class="mb-24 flex flex-col md:flex-row gap-12 items-center">
+                <div class="flex-1 order-2 md:order-1">
+                    <span class="text-pink-500 font-serif-italic text-2xl">01.</span>
+                    <h3 class="text-2xl font-black mb-6 mt-2">脂肪細胞の「数」を消し去る</h3>
+                    <p class="text-gray-500 leading-loose">
+                        通常のダイエットは脂肪細胞を「小さく」するだけ。隙があればまた膨らみます。<br>
+                        スルリムは、<span class="text-gray-900 font-bold">脂肪細胞そのものを分解し、自然に体外へ排出。</span>存在自体が消えるため、その場所が再び太ることは物理的に不可能です。
+                    </p>
+                </div>
+                <div class="w-full md:w-64 aspect-square bg-white rounded-full shadow-inner flex items-center justify-center relative order-1 md:order-2 floating">
+                    <div class="text-center p-8">
+                        <div class="w-20 h-20 bg-pink-100 rounded-full mx-auto blur-md animate-pulse"></div>
+                        <p class="text-[10px] font-bold text-pink-400 mt-4 tracking-widest">FAT DISSOLVING</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Point 2 -->
+            <div class="mb-24 flex flex-col md:flex-row gap-12 items-center">
+                <div class="w-full md:w-64 aspect-square bg-pink-500 rounded-[3rem] shadow-2xl flex items-center justify-center text-white text-center p-8 floating" style="animation-delay: 0.5s">
+                    <div>
+                        <p class="text-5xl font-black mb-2 italic">×5</p>
+                        <p class="text-xs font-bold tracking-widest">SPEED & POWER</p>
+                    </div>
+                </div>
+                <div class="flex-1">
+                    <span class="text-pink-500 font-serif-italic text-2xl">02.</span>
+                    <h3 class="text-2xl font-black mb-6 mt-2">圧倒的な「効率」と「スピード」</h3>
+                    <p class="text-gray-500 leading-loose">
+                        心が折れる前に結果を出す。スルリムは最新の薬剤配合により、従来の5倍の分解効率を追求。短期間で目に見える変化を実感できるため、モチベーションを失う暇がありません。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Point 3 -->
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <div class="flex-1 order-2 md:order-1">
+                    <span class="text-pink-500 font-serif-italic text-2xl">03.</span>
+                    <h3 class="text-2xl font-black mb-6 mt-2">理想のラインをデザインする</h3>
+                    <p class="text-gray-500 leading-loose">
+                        「胸は残して、お腹だけ」「顔のラインだけシュッと」。<br>
+                        自己流のダイエットでは不可能な「部分痩せ」が、スルリムなら自由自在。あなたが望む場所だけを、医療の精度で彫刻のように整えます。
+                    </p>
+                </div>
+                <div class="w-full md:w-64 aspect-square bg-white rounded-3xl shadow-sm border border-pink-100 flex items-center justify-center order-1 md:order-2 floating" style="animation-delay: 1s">
+                    <i class="fas fa-magic text-pink-300 text-5xl"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Empathy Reinforcement -->
+    <section class="py-32 px-6 bg-gray-900 text-white text-center">
+        <div class="max-w-screen-md mx-auto">
+            <h2 class="text-3xl md:text-5xl font-black mb-12 leading-tight">
+                「楽をして痩せたい」は、<br>
+                <span class="text-pink-400 italic">もっとも賢い選択</span>です。
+            </h2>
+            <p class="text-xl opacity-70 leading-loose max-w-xl mx-auto">
+                辛い思いをして時間をかけるよりも、<br>
+                医療という「正解」を使って最短距離で進む。<br>
+                それは、自分を大切にすることと同じです。
             </p>
         </div>
     </section>
 
-    <!-- 5. Case Study Section -->
-    <section class="py-24 px-6 bg-white">
-        <div class="max-w-screen-md mx-auto text-center">
-            <h2 class="text-3xl font-black mb-16 section-title">一足先に自信を手に入れた方</h2>
-            <div class="grid grid-cols-1 gap-16">
-                <div class="space-y-6">
-                    <div class="flex gap-3 h-80">
-                        <div class="flex-1 bg-gray-100 rounded-3xl flex items-center justify-center italic text-gray-400 text-sm">Before</div>
-                        <div class="flex-1 bg-gray-100 rounded-3xl flex items-center justify-center italic text-gray-400 text-sm border-2 border-pink-200">After</div>
+    <!-- 5. Case Study: High Quality -->
+    <section class="py-32 px-6 bg-white">
+        <div class="max-w-screen-md mx-auto">
+            <h2 class="text-3xl md:text-4xl font-black text-center mb-20 section-title">BECOMING THE NEW YOU</h2>
+            
+            <div class="bg-gray-50 rounded-[3rem] p-10 md:p-16 mb-20 relative overflow-hidden">
+                <div class="flex flex-col md:flex-row gap-10">
+                    <div class="flex-1">
+                        <div class="flex gap-4 mb-6">
+                            <div class="flex-1 h-80 bg-white rounded-3xl shadow-inner border border-gray-100 flex items-center justify-center italic text-gray-300">Before</div>
+                            <div class="flex-1 h-80 bg-white rounded-3xl shadow-lg border-2 border-pink-100 flex items-center justify-center italic text-pink-300">After</div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="px-4 py-1 bg-gray-900 text-white text-[10px] font-bold rounded-full tracking-widest uppercase">30s / Female</span>
+                            <p class="text-xl font-bold">「もっと早く出会いたかった」</p>
+                        </div>
+                        <p class="mt-4 text-gray-500 text-sm leading-relaxed">3回の施術でお腹周りが劇的に変化。リバウンドもなく、今ではどんな服も自信を持って着こなせています。</p>
                     </div>
-                    <p class="text-base font-black">「もっと早く、医療に頼ればよかった。」（30代女性）</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 6. Flow Section -->
-    <section class="py-24 px-6 bg-gray-50">
+    <!-- 6. Step -->
+    <section class="py-32 px-6 bg-pink-50 rounded-t-[5rem]">
         <div class="max-w-screen-md mx-auto">
-            <h2 class="text-3xl font-black text-center mb-16 section-title">施術までのステップ</h2>
-            <div class="space-y-10">
-                <div class="flex gap-6 items-center bg-white p-6 rounded-2xl shadow-sm">
-                    <div class="w-12 h-12 bg-pink-500 text-white rounded-full flex items-center justify-center font-bold text-xl flex-shrink-0">1</div>
-                    <p class="text-base font-bold">公式LINEから無料相談をご予約</p>
+            <h2 class="text-3xl font-black text-center mb-20 section-title text-gray-900">未来への3ステップ</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center group">
+                    <div class="w-20 h-20 bg-white rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-sm group-hover:scale-110 transition-transform">
+                        <span class="text-3xl font-serif-italic text-pink-400">1</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-4">無料カウンセリング</h3>
+                    <p class="text-xs text-gray-400 leading-loose">公式LINEから簡単予約。専門スタッフがあなたのお悩みを丁寧に伺います。</p>
                 </div>
-                <div class="flex gap-6 items-center bg-white p-6 rounded-2xl shadow-sm">
-                    <div class="w-12 h-12 bg-pink-500 text-white rounded-full flex items-center justify-center font-bold text-xl flex-shrink-0">2</div>
-                    <p class="text-base font-bold">カウンセリングでお悩みを確認</p>
+                <div class="text-center group">
+                    <div class="w-20 h-20 bg-white rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-sm group-hover:scale-110 transition-transform">
+                        <span class="text-3xl font-serif-italic text-pink-400">2</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-4">最適なプラン設計</h3>
+                    <p class="text-xs text-gray-400 leading-loose">あなたの身体に合わせて、最も効果が出る箇所・量を診断します。</p>
                 </div>
-                <div class="flex gap-6 items-center bg-white p-6 rounded-2xl shadow-sm">
-                    <div class="w-12 h-12 bg-pink-500 text-white rounded-full flex items-center justify-center font-bold text-xl flex-shrink-0">3</div>
-                    <p class="text-base font-bold">施術（わずか15分程度）</p>
+                <div class="text-center group">
+                    <div class="w-20 h-20 bg-white rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-sm group-hover:scale-110 transition-transform">
+                        <span class="text-3xl font-serif-italic text-pink-400">3</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-4">理想の体へ</h3>
+                    <p class="text-xs text-gray-400 leading-loose">わずか15分。ダウンタイムは最小限。そこからあなたの新しい日常が始まります。</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 7. Final CTA -->
-    <section class="py-28 px-6 bg-white text-center" id="contact">
-        <div class="max-w-screen-md mx-auto">
-            <h2 class="text-4xl font-black mb-8 italic tracking-tight">おしゃれをして、<br>堂々と出かけよう。</h2>
-            <p class="text-gray-600 text-lg mb-16 italic leading-loose">
-                リバウンドの不安から解放され、<br>
-                好きな服を自由に着こなせる喜びを。<br>
-                もう一度言います。あなたは悪くありません。<br>
-                まずは相談から、最初の一歩を踏み出しませんか？
+    <!-- 7. Final CTA: High Impact -->
+    <section class="py-40 px-6 bg-white text-center relative overflow-hidden" id="contact">
+        <div class="max-w-screen-md mx-auto relative z-10">
+            <h2 class="text-4xl md:text-6xl font-black mb-12 italic leading-tight tracking-tight">
+                おしゃれをして、<br>
+                堂々と出かけよう。
+            </h2>
+            <p class="text-xl text-gray-500 mb-20 italic leading-relaxed max-w-lg mx-auto">
+                もう一度言います。あなたは何も悪くありません。<br>
+                これまでの努力を、今度こそ結果に変えるチャンスです。
             </p>
             
-            <button class="cta-button w-full md:w-auto bg-green-500 hover:bg-green-600 text-white font-black text-2xl py-7 px-14 rounded-full shadow-2xl flex items-center justify-center mx-auto transition-transform">
-                <i class="fab fa-line text-5xl mr-5"></i>
-                LINEで無料相談を予約
-            </button>
-            <p class="text-xs text-gray-400 mt-8 font-bold tracking-widest">＼ 初回モニター50%OFF実施中 ／</p>
+            <div class="space-y-6">
+                <button class="cta-pulse w-full md:w-auto bg-green-500 hover:bg-green-600 text-white font-black text-2xl py-8 px-16 rounded-full shadow-2xl flex items-center justify-center mx-auto transition-all">
+                    <i class="fab fa-line text-5xl mr-5"></i>
+                    LINEで無料相談を予約
+                </button>
+                <div class="flex flex-col items-center gap-4 text-sm font-bold text-pink-500">
+                    <span class="animate-bounce">＼ 初回限定50%OFFモニター募集中 ／</span>
+                    <p class="text-gray-400 font-normal text-xs tracking-widest uppercase">Limited Offer for New Customers</p>
+                </div>
+            </div>
         </div>
+
+        <!-- Background Blur -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-pink-50/50 blur-[100px] -z-10 rounded-full"></div>
     </section>
 
-    <footer class="py-12 bg-gray-50 text-center text-xs text-gray-400 border-t border-gray-100">
-        &copy; 2024 NEXT CLINIC. All Rights Reserved.
+    <footer class="py-20 bg-white text-center border-t border-gray-50">
+        <div class="mb-10 text-xl font-black text-gray-300 tracking-widest uppercase italic">
+            Next Level Clinic
+        </div>
+        <div class="text-[10px] text-gray-300 tracking-[0.3em] uppercase">
+            &copy; 2024 NEXT CLINIC. ALL RIGHTS RESERVED.
+        </div>
     </footer>
 
 </body>
